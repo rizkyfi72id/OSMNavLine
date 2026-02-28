@@ -1,0 +1,72 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.your_app">
+
+    <!-- === IZIN LOKASI (GPS) === -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- (Opsional) Akses lokasi di background (Android 10+) -->
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+
+    <!-- === IZIN KAMERA === -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- (Opsional) Jika butuh audio/video recording -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+
+    <!-- === IZIN KOMPAS (Magnetometer) === -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /> <!-- (Biasanya dibutuhkan) -->
+
+    <!-- === ANDROID AUTO (Media App) === -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-feature android:name="android.hardware.type.automotive" /> <!-- (Opsional) -->
+
+    <!-- === PEMUTAR MUSIK DI BACKGROUND === -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.BLUETOOTH" /> <!-- (Jika butuh Bluetooth) -->
+
+    <application
+        android:label="Your App"
+        android:icon="@mipmap/ic_launcher"
+        android:requestLegacyExternalStorage="true" <!-- (Untuk Android 10+) -->
+        android:usesCleartextTraffic="true" <!-- (Jika butuh HTTP) -->
+        android:supportsRtl="true">
+
+        <!-- === MAIN ACTIVITY === -->
+        <activity
+            android:name=".MainActivity"
+            android:launchMode="singleTop"
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+            <!-- === ANDROID AUTO (Media App) === -->
+            <intent-filter>
+                <action android:name="android.media.browse.MediaBrowserService" />
+            </intent-filter>
+        </activity>
+
+        <!-- === SERVICE PEMUTAR MUSIK (Background Playback) === -->
+        <service
+            android:name=".MediaPlaybackService"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON" />
+            </intent-filter>
+        </service>
+
+        <!-- === RECEIVER (Jika butuh remote control) === -->
+        <receiver android:name="androidx.media.session.MediaButtonReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
+

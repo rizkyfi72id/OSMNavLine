@@ -1,0 +1,84 @@
+group = "vn.vietmap.vietmap_automotive_flutter"
+version = "1.0-SNAPSHOT"
+
+buildscript {
+    ext.kotlin_version = "1.7.10"
+    repositories {
+        google()
+        mavenCentral()
+
+        maven { url = uri("https://www.jitpack.io" ) }
+    }
+
+    dependencies {
+        classpath("com.android.tools.build:gradle:7.3.0")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version")
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+apply plugin: "com.android.library"
+apply plugin: "kotlin-android"
+
+android {
+    if (project.android.hasProperty("namespace")) {
+        namespace = "vn.vietmap.vietmap_automotive_flutter"
+    }
+
+    compileSdk = 34
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_1_8
+    }
+
+    sourceSets {
+        main.java.srcDirs += "src/main/kotlin"
+        test.java.srcDirs += "src/test/kotlin"
+    }
+
+    defaultConfig {
+        minSdk = 21
+    }
+
+    dependencies {
+        testImplementation("org.jetbrains.kotlin:kotlin-test")
+        testImplementation("org.mockito:mockito-core:5.0.0")
+    }
+
+    testOptions {
+        unitTests.all {
+            useJUnitPlatform()
+
+            testLogging {
+               events "passed", "skipped", "failed", "standardOut", "standardError"
+               outputs.upToDateWhen {false}
+               showStandardStreams = true
+            }
+        }
+    }
+}
+dependencies {
+    implementation project(':androidauto')
+
+    implementation("androidx.car.app:app:1.4.0")
+    implementation("com.github.vietmap-company:maps-sdk-android:3.3.0")
+    implementation("com.github.vietmap-company:vietmap-android-auto:1.7.1")
+    implementation ("com.github.vietmap-company:maps-sdk-navigation-ui-android:2.3.2")
+    implementation ("com.github.vietmap-company:maps-sdk-navigation-android:2.3.3")
+    implementation 'com.github.vietmap-company:vietmap-services-core:1.0.0'
+    implementation 'com.github.vietmap-company:vietmap-services-directions-models:1.0.1'
+    implementation 'com.github.vietmap-company:vietmap-services-turf-android:1.0.2'
+    implementation 'com.github.vietmap-company:vietmap-services-android:1.1.2'
+    implementation 'com.github.vietmap-company:vietmap-services-geojson-android:1.0.0'
+}
